@@ -6,6 +6,7 @@ import '@/app/globals.css';
 import '@/app/real-demos.css';
 import '@/app/appearance.css';
 import './public.css';
+import './apps.css';
 
 function App(){
   const [data,setData]=useState<PortfolioData|null>(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);

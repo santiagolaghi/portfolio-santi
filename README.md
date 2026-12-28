@@ -1,29 +1,17 @@
 # Portfolio de Santi
 
-Portfolio público con proyectos y vistas interactivas de las apps originales. Incluye modos claro/oscuro, cinco paletas y diseño adaptable a móvil y escritorio.
+Portfolio publicado en https://portfolio-santi-nine.vercel.app.
 
-## Publicación y edición
+El catálogo muestra TNT y Finanzas Pro en **Apps para el día a día**, y Historias Bíblicas, Trazo, Raíz y Biblia en **Apps bíblicas**. Cada tarjeta abre la versión web publicada de la app; el portfolio no carga copias ni demos. Las versiones Android se solicitan por WhatsApp al 11 2503-3014.
 
-GitHub guarda esta interfaz y Vercel la publica. Los visitantes no necesitan cuenta y esta versión no admite escrituras ni subidas de archivos.
+## Contenido y publicación
 
-El contenido publicado y los archivos se conservan en el servicio actual para mantener los cambios, la foto, el CV y el editor existente. El enlace **Acceso del propietario** abre ese editor con autenticación; únicamente la cuenta propietaria puede guardar cambios. Los cambios aplicados se ven en la web pública al recargar.
+La API de solo lectura conserva la foto y los medios del contenido publicado existente. `lib/catalog.ts` aplica la actualización de catálogo v2 al contenido antiguo: elimina Día a Día, Alacena y Planificación CCH, reemplaza Semilla por Trazo y actualiza textos, categorías, enlaces y contacto. Los campos de contenido no relacionados con el pedido se conservan. No se reenvían cookies ni credenciales de los visitantes al servicio de contenido.
 
-La función `api/portfolio.ts` lee exclusivamente el contenido publicado. No reenvía consultas, cookies, credenciales, cuerpos ni cabeceras del visitante. Rechaza los métodos de escritura. Las rutas de medios, fuentes, imágenes y demos apuntan mediante rewrites a los recursos públicos existentes. Esta publicación mantiene esa dependencia; no representa una migración de D1/R2 ni de la autenticación.
-
-## Demos
-
-TNT, Finanzas Pro y Día a Día ejecutan sus pantallas originales en un entorno aislado con datos de sesión. Las demos no usan registros personales de producción. Bloc de notas y la Biblia original están pendientes de vincular su fuente.
-
-Los bundles y archivos de lectura son los mismos que se publican junto con el portfolio original. Las demos conservan la licencia y procedencia de sus recursos. La RVR1909 es de dominio público; las traducciones que necesitan habilitación muestran su estado de acceso.
+Las próximas modificaciones se realizan en este repositorio y se publican en el mismo proyecto Vercel. Los enlaces canónicos llevan a las webs de cada app, de modo que las mejoras se ven al abrirlas sin actualizar demos en el portfolio.
 
 ## Desarrollo
 
-```sh
-pnpm install
-pnpm build
-pnpm check
-```
+`pnpm install --frozen-lockfile`, `pnpm build` y `pnpm check`.
 
-La configuración de `vercel.json` publica el frontend Vite y sirve la función de lectura. No se necesitan secretos para esta versión pública. Para cambios en la base de contenido, usar el editor propietario.
-
-El código de la interfaz corresponde a la versión publicada el 2 de noviembre de 2026. El contenido se actualiza desde el editor; los cambios de código se publican desde este repositorio.
+`pnpm dev` sirve la misma API pública y los medios remotos para comprobar el resultado local. La compilación genera el frontend Vite; Vercel ejecuta `api/portfolio.ts`. Los controles verifican apariencia, migración del catálogo y aislamiento de la API pública.

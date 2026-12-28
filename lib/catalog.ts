@@ -1,30 +1,41 @@
 import type { PortfolioData, Project } from "./portfolio";
 
-const base = { url:"",repoUrl:"",embedUrl:"",coverUrl:"",gallery:[],stack:[],visible:true,featured:false,previewMode:"auto" as const,realApp:"" as const };
-const assets = "/assets/semilla/";
-export const catalogVersion = 1;
-export const addedProjects: Project[] = [
-  {...base,id:"semilla",name:"Semilla",subtitle:"Un lugar para preparar lo que querés compartir.",category:"Fe",status:"En desarrollo",description:"Prepará prédicas, organizá series y desarrollá tus ideas con un editor por bloques.",problem:"Preparar una prédica requiere reunir ideas, pasajes y una estructura que después sea cómoda de leer al compartirla.",solution:"Una app nativa para Android con biblioteca de prédicas, series, editor por bloques y un modo de lectura para predicar.",contribution:"Idea del producto, diseño de los recorridos, definición del editor y desarrollo con asistencia de IA, probando la app en el celular.",features:["Prédicas y series","Puntos y subpuntos","Inserción de pasajes","Modo púlpito","Guardado local"],stack:["Kotlin","Jetpack Compose","Material 3","Room"],color:"#ca4d44",demoType:"semilla",previewMode:"gallery",coverUrl:assets+"library.png",gallery:["library","editor","series","series-detail","pulpit","verse-preview"].map(name=>assets+name+".png")},
-  {...base,id:"cch",name:"Planificación CCH",subtitle:"Un calendario compartido para organizarse mejor.",category:"Organización",status:"Publicado",description:"Coordiná actividades, responsables y horarios en un calendario compartido.",problem:"La planificación de una comunidad necesita fechas claras, responsables y una forma de evitar actividades superpuestas.",solution:"Un calendario colaborativo con edición de actividades, control de horarios y un panel para programar repeticiones mensuales.",contribution:"Definición de necesidades, decisiones de diseño, desarrollo con asistencia de IA y ajustes a partir del uso de los líderes.",features:["Calendario compartido","Actividades recurrentes","Control de superposiciones","Edición de fechas","Acceso directo instalable"],stack:["React","TypeScript","Supabase","Vite","PWA"],color:"#d1794b",demoType:"planner",realApp:"planner",url:"https://calendario-de-planificacion.laghisantiagonicolas.chatgpt.site"},
-  {...base,id:"alacena",name:"Alacena",subtitle:"La despensa y las compras, en un mismo lugar.",category:"Vida diaria",status:"Publicado",description:"Marcá lo que falta en casa, armá las compras y compartí la despensa con tu pareja.",problem:"Anotar los mismos productos cada vez y coordinar las compras por mensajes hace fácil olvidarse de algo.",solution:"Una despensa por categorías que permite marcar faltantes, preparar la compra y consultar los hábitos de reposición.",contribution:"Idea del producto, definición de la experiencia y desarrollo con asistencia de IA, con foco en hacer más simple una tarea cotidiana.",features:["Despensa por categorías","Lista de faltantes","Compras registradas","Hábitos de consumo","Despensa compartida"],stack:["React","TypeScript","Cloudflare D1","PWA"],color:"#6e9577",demoType:"pantry",realApp:"pantry",url:"https://alacena-super-santi.laghisantiagonicolas.chatgpt.site"},
-];
-export const bibleUpdate: Partial<Project> = {
-  subtitle:"Un espacio para leer, estudiar y conectar la Biblia.",description:"Leé la Biblia, guardá notas y conectá pasajes en una experiencia centrada en la lectura.",
-  solution:"Una app de lectura y estudio con navegación por libros y capítulos, marcas, notas, cuadernos y un recorrido para conocer a Jesús. Continúa en desarrollo.",
-  features:["Lectura de los 66 libros","Marcas y notas","Cuadernos de estudio","Pasajes relacionados","Recorrido de lectura"],stack:["JavaScript","IndexedDB","PWA"],realApp:"bible",previewMode:"real",url:"https://biblia-mi-diseno.laghisantiagonicolas.chatgpt.site",
-};
+export const catalogVersion = 2;
+export const androidPhone = "1125033014";
+export const whatsappNumber = "5491125033014";
+export const appGroups = ["Apps para el día a día", "Apps bíblicas"] as const;
+export function androidContact(app?: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(app ? `Hola Santi, quiero la versión Android de ${app}.` : "Hola Santi, quiero consultar por una app para Android.")}`;
+}
 
-// Apply this catalog update once to older drafts/publications. After an owner saves,
-// deleting, hiding, reordering, or editing any project remains the owner's choice.
+const base = { url:"",repoUrl:"",embedUrl:"",coverUrl:"",gallery:[],stack:[],visible:true,featured:false,previewMode:"none" as const,realApp:"" as const,problem:"",solution:"",contribution:"" };
+const biblical = appGroups[1];
+const catalog: Project[] = [
+  {...base,id:"tnt",name:"TNT",subtitle:"Organización de la comunidad",category:appGroups[0],status:"Publicado",description:"Actividades, equipos, asistencia y organización de nuestra comunidad.",features:["Equipos","Actividades","Asistencia"],color:"#7756df",demoType:"tnt",featured:true,url:"https://trastornadores.vercel.app"},
+  {...base,id:"finanzas",name:"Finanzas Pro",subtitle:"Finanzas personales",category:appGroups[0],status:"Publicado",description:"Organizá ingresos, gastos, tarjetas y deudas. Revisá el presupuesto y la proyección de cada mes.",features:["Gastos e ingresos","Tarjetas y deudas","Presupuesto mensual"],color:"#39816a",demoType:"finance",url:"https://finanzasprodobles.netlify.app/"},
+  {...base,id:"historias",name:"Historias Bíblicas",subtitle:"Relatos, libros y personajes",category:biblical,status:"Publicado",description:"Conocé los relatos de la Biblia, quiénes participaron y qué pasó antes y después. Incluye libros, personajes y pasajes para leer.",features:["Relatos ilustrados","Libros y personajes","Progreso de lectura"],color:"#df9a55",demoType:"gallery",url:"https://historias-biblicas-santiago.trimmask128.chatgpt.site"},
+  {...base,id:"trazo",name:"Trazo",subtitle:"Cuaderno de prédicas",category:biblical,status:"Publicado",description:"Escribí tus prédicas, organizalas por series y consultá la Biblia mientras preparás el mensaje. Usá el modo Púlpito al compartirlo.",features:["Editor libre y bosquejo","Series","Modo Púlpito"],color:"#ca4d44",demoType:"notes",url:"https://trazo-web-santiago.trimmask128.chatgpt.site"},
+  {...base,id:"raiz",name:"Raíz",subtitle:"Lectura y juegos bíblicos",category:biblical,status:"Publicado",description:"Seguí tu lectura de la Biblia y practicá con tarjetas y juegos. También podés proyectar las preguntas para jugar en grupo.",features:["Plan de lectura","Tarjetas","Juegos en grupo"],color:"#70a582",demoType:"semilla",url:"https://raiz-tarjetas.shininggecko3.chatgpt.site"},
+  {...base,id:"biblia",name:"Biblia",subtitle:"Lectura y estudio",category:biblical,status:"Publicado",description:"Leé por libros y capítulos, marcá pasajes y guardá tus notas en cuadernos de estudio.",features:["66 libros","Marcas y notas","Cuadernos"],color:"#9480ce",demoType:"bible",url:"https://biblia-santiago.trimmask128.chatgpt.site"},
+];
+
+// Apply the update to the published content: the remote editor still holds v1.
+// Later editor saves at this version retain the owner's edits and visibility.
 export function upgradeCatalog(data: PortfolioData): PortfolioData {
-  if(data.catalogVersion>=catalogVersion)return data;
-  const semilla=addedProjects[0];
-  const hasSemilla=data.projects.some(p=>p.id==="semilla");
-  const projects=data.projects.flatMap(project=>{
-    if(project.id==="notas")return hasSemilla?[]:[{...semilla,visible:project.visible,featured:project.featured}];
-    if(project.id==="biblia")return [{...project,...bibleUpdate}];
-    return [project];
-  });
-  for(const project of addedProjects)if(!projects.some(p=>p.id===project.id))projects.push(structuredClone(project));
-  return {...data,catalogVersion,projects};
+  if (data.catalogVersion >= catalogVersion) return data;
+  const previous = new Map(data.projects.map(project => [project.id, project]));
+  const projects = catalog.map(project => ({ ...structuredClone(project), visible: previous.get(project.id)?.visible ?? true }));
+  return {
+    ...data, catalogVersion, projects,
+    profile: {
+      ...data.profile, role:"Mis aplicaciones", headline:"Hola, soy", headlineAccent:"Santi.",
+      intro:"Estas son las apps que creé para organizar actividades, preparar prédicas y acompañar la lectura de la Biblia.",
+      availability:"", aboutTitle:"Soy Santi", bio:"Soy Santi, pastor de jóvenes y creador de estas aplicaciones.",
+      aboutDetail:"TNT nace del trabajo con nuestra comunidad. Trazo me acompaña al preparar prédicas; Biblia, Historias Bíblicas y Raíz reúnen distintas formas de leer y estudiar.",
+      interests:["Comunidad","Lectura bíblica","Prédicas"], whatsapp:whatsappNumber,
+      contactTitle:"Hablemos", contactText:"Si querés una versión para Android o tenés una consulta sobre las apps, escribime al 11 2503-3014.",
+      footer:"Santi · Mis aplicaciones",
+    },
+    sections:{...data.sections,projectsTitle:"Mis apps",projectsIntro:"Abrí la versión web de cada app.",process:false},
+  };
 }

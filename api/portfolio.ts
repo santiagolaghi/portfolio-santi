@@ -1,4 +1,5 @@
 import {portfolioSchema,publicPortfolio} from '../lib/portfolio.js';
+import {upgradeCatalog} from '../lib/catalog.js';
 
 // Read only bridge: never forward caller headers, cookies, query strings or bodies.
 const publishedUrl='https://santi-apps-portfolio.laghisantiagonicolas.chatgpt.site/api/portfolio';
@@ -7,7 +8,7 @@ export async function publishedPortfolio(request:Request,upstream:typeof fetch=f
   try{
     const response=await upstream(publishedUrl,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(15000),cache:'no-store'});
     if(!response.ok||!response.headers.get('Content-Type')?.includes('application/json'))throw Error('Public content unavailable');
-    const result=await response.json();const data=publicPortfolio(portfolioSchema.parse(result.data));
+    const result=await response.json();const data=publicPortfolio(upgradeCatalog(portfolioSchema.parse(result.data)));
     const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
     return new Response(request.method==='HEAD'?null:JSON.stringify({data}),{status:200,headers});
   }catch{return Response.json({error:'El contenido público no está disponible por el momento.'},{status:503,headers:{'Cache-Control':'no-store'}});}
