@@ -60,36 +60,24 @@ const baseProject = { url: "", repoUrl: "", embedUrl: "", coverUrl: "", gallery:
 const originalPortfolio: PortfolioData = {
   catalogVersion: 0,
   profile: {
-    name: "Santi", role: "Creador de aplicaciones · Productos digitales", headline: "Hola, soy", headlineAccent: "Santi.",
-    intro: "Diseño y desarrollo herramientas digitales que simplifican la vida. Me enfoco en crear productos útiles, simples y con una gran experiencia de uso.",
-    location: "Argentina", availability: "Abierto a oportunidades", aboutTitle: "Detrás de cada app, una necesidad real.",
-    bio: "Soy Santi, pastor de jóvenes y creador de aplicaciones. Mi fe y el trabajo con personas son parte de lo que me inspira a crear.",
-    aboutDetail: "Me gusta transformar necesidades cotidianas en herramientas útiles: para una comunidad, para organizar las finanzas o para compartir mejor el día a día. Defino las ideas, pienso las funciones y trabajo el desarrollo con asistencia de IA, probando y ajustando cada experiencia.",
-    interests: ["Crear herramientas útiles", "La comunidad", "Mi fe", "Organizar ideas"],
+    name: "Santi", role: "Santiago Laghi · Pastor de jóvenes", headline: "Entre prédicas", headlineAccent: "y apps.",
+    intro: "Creé TNT para organizar nuestra comunidad y Trazo para preparar prédicas.",
+    location: "Argentina", availability: "", aboutTitle: "Mi parte en estas apps",
+    bio: "Soy Santiago Laghi, pastor de jóvenes en Argentina.",
+    aboutDetail: "Defino funciones, trabajo el desarrollo con asistencia de IA y pruebo los cambios.",
+    interests: ["Comunidad", "Lectura bíblica", "Prédicas"],
     photoUrl: studioPortraitUrl, email: "", whatsapp: "", linkedin: "", github: "", cvUrl: "",
-    contactTitle: "Construyamos la próxima idea.",
-    contactText: "Estoy buscando oportunidades para aportar mi manera de pensar, crear y resolver problemas. Si mi trabajo conecta con lo que necesitás, conversemos.",
-    footer: "Hecho con ideas, propósito y muchas ganas de crear.",
+    contactTitle: "¿Trabajamos juntos?", contactText: "Escribime para conversar sobre una app o una propuesta de trabajo.",
+    footer: "Santiago Laghi · Apps web y Android",
   },
   sections: {
-    projectsTitle: "Mis productos",
-    projectsIntro: "Proyectos que nacen de lo cotidiano. Conocé su propósito y probá las apps conectadas con su código original.",
-    methodTitle: "Mi enfoque", methodIntro: "Entender, construir, probar. Y volver a mejorar.",
-    method: [
-      { title: "Productos reales", text: "Que la gente use y disfrute." },
-      { title: "Diseño simple y funcional", text: "Menos fricción, más acción." },
-      { title: "Mejora continua", text: "Siempre hay una versión mejor." },
-    ],
-    about: true, process: true, contact: true,
+    projectsTitle: "Lo que estoy creando", projectsIntro: "Abrí cada app y probala en su web.",
+    methodTitle: "Cómo trabajo", methodIntro: "",
+    method: [{title:"Funciones",text:""},{title:"Desarrollo",text:""},{title:"Pruebas",text:""}],
+    about: true, process: false, contact: true,
   },
   theme: "green",
-  projects: [
-    { ...baseProject, id: "tnt", name: "TNT", subtitle: "Una comunidad, más conectada.", category: "Comunidad", status: "Proyecto", description: "Organizá tus tareas, proyectos y actividades en un solo lugar.", problem: "Coordinar actividades, equipos e información de una comunidad implica muchas personas y tareas diferentes.", solution: "Reunir esa organización en una app con módulos para distintas necesidades y accesos según la participación de cada persona.", contribution: "Idea del producto, definición de módulos y recorridos, seguimiento del desarrollo con asistencia de IA y revisión a partir del uso.", features: ["Actividades y equipos", "Organización por módulos", "Comunidad"], color: "#7756df", demoType: "tnt", featured: true },
-    { ...baseProject, id: "biblia", name: "Biblia", subtitle: "Un espacio para leer y profundizar.", category: "Fe", status: "En desarrollo", description: "Leé, organizá y reflexioná con una experiencia simple y moderna.", problem: "Busco una forma cómoda de recorrer la Biblia y conectar la lectura con el estudio personal.", solution: "Una experiencia centrada en la lectura, con navegación por libros y capítulos. El proyecto continúa en desarrollo.", contribution: "Definición de la experiencia, elección de la dirección visual y desarrollo iterativo con asistencia de IA.", features: ["Lectura bíblica", "Libros y capítulos", "Diseño en evolución"], color: "#7485a4", demoType: "bible" },
-    { ...baseProject, id: "finanzas", name: "Finanzas Pro", subtitle: "Más claridad para tu dinero.", category: "Finanzas", status: "Publicado", description: "Controlá tus ingresos, gastos y objetivos financieros.", problem: "Tener gastos, tarjetas y deudas en lugares distintos hace difícil entender qué corresponde pagar cada mes.", solution: "Unificar la información financiera en una experiencia que ayude a organizar el dinero y planificar el mes.", contribution: "Definición de necesidades, decisiones sobre organización de la información y seguimiento de mejoras con asistencia de IA.", features: ["Finanzas personales", "Planificación mensual", "Organización de gastos"], color: "#39816a", demoType: "finance" },
-    { ...baseProject, id: "notas", name: "Bloc de notas", subtitle: "Que ninguna idea se pierda.", category: "Vida diaria", status: "Proyecto", description: "Tu espacio para pensar, escribir y organizar ideas sin distracciones.", problem: "Las ideas aparecen en cualquier momento y necesitan un lugar donde quedar guardadas.", solution: "Una app dedicada a escribir y reunir notas.", contribution: "Idea y definición de necesidades del proyecto, con desarrollo asistido por IA.", features: ["Notas e ideas", "Escritura simple"], color: "#a286cf", demoType: "notes" },
-    { ...baseProject, id: "dia", name: "Día a Día", subtitle: "Organizarse también es compartir.", category: "Vida diaria", status: "Proyecto", description: "Una rutina más simple para organizar tareas y planes en pareja.", problem: "Compartir la vida también implica coordinar horarios, tareas y responsabilidades.", solution: "Una organización compartida con tareas, horarios y responsables para tener una visión en común.", contribution: "Definición de funciones y flujos de invitación, pruebas de la experiencia y mejoras con asistencia de IA.", features: ["Organización en pareja", "Tareas compartidas", "Horarios y responsables"], color: "#c68c46", demoType: "day" },
-  ],
+  projects: [],
 };
 export const initialPortfolio = upgradeCatalog(originalPortfolio);
 export function createProjectId(): string {
@@ -101,3 +89,4 @@ export function newProject(): Project {
 export function publicPortfolio(data: PortfolioData): PortfolioData {
   return { ...data, projects: data.projects.filter(p => p.visible) };
 }
+

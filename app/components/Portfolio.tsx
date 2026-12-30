@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, lazy, Suspense, type CSSProperties } from "react";
-import { BookOpen, Check, ChevronRight, Download, ExternalLink, Home, LayoutGrid, Menu, MessageCircle, NotebookPen, Pencil, Sprout, Users, UserRound, Wallet, X } from "lucide-react";
+import { Check, ChevronRight, Download, ExternalLink, Home, LayoutGrid, Menu, MessageCircle, Pencil, UserRound, X } from "lucide-react";
 import { publicPortfolio, type PortfolioData, type Project } from "@/lib/portfolio";
-import { androidContact, appGroups } from "@/lib/catalog";
+import { androidContact, appGroups, projectContact } from "@/lib/catalog";
 import HeroScene from "./HeroScene";
 import ColorModeToggle from "./ColorModeToggle";
 import Modal from "./Modal";
@@ -11,13 +11,15 @@ import { Github, Linkedin } from "./BrandIcons";
 
 const Editor = lazy(() => import("./Editor"));
 function ProjectCard({ app }: { app: Project }) {
-  const Icon = app.id === "trazo" ? NotebookPen : app.id === "raiz" ? Sprout : app.id === "tnt" ? Users : app.id === "finanzas" ? Wallet : BookOpen;
+  const icons: Record<string,string> = {tnt:"tnt.svg",finanzas:"finanzas.svg",historias:"historias.svg",trazo:"trazo.png",raiz:"raiz.svg",biblia:"biblia.svg"};
+  const icon = icons[app.id];
   return <article className="project-card web-app-card" data-demo={app.demoType} style={{ "--app-color": app.color } as CSSProperties}>
     <div className="project-glow" aria-hidden="true" />
-    <div className="web-app-mark" aria-hidden="true"><Icon size={36} strokeWidth={1.6}/><span>{app.subtitle}</span></div>
+    <div className="web-app-mark">{icon&&<img className="app-icon" src={"/app-icons/"+icon} width="64" height="64" alt={"Icono de "+app.name} loading="lazy" decoding="async"/>}<span>{app.subtitle}</span></div>
     <div className="web-app-copy">
       <h3><a href={app.url} target="_blank" rel="noopener noreferrer">{app.name}</a></h3>
       <p>{app.description}</p>
+      {app.problem&&<p className="app-origin"><strong>De dónde sale</strong>{app.problem}</p>}
       <ul className="web-app-features">{app.features.slice(0,3).map(feature => <li key={feature}><Check size={14}/>{feature}</li>)}</ul>
     </div>
     <div className="web-app-actions">
@@ -33,7 +35,7 @@ function DetailModal({ kind, data, onClose }: {kind:"about"|"contact";data:Portf
     <header><span>{about?<UserRound size={20}/>:<MessageCircle size={20}/>} {title}</span><button className="icon-button" onClick={onClose} aria-label="Cerrar"><X size={20}/></button></header>
     <div className="detail-body">{about?<><h2>{p.aboutTitle}</h2><p className="detail-lead">{p.bio}</p><p>{p.aboutDetail}</p><div className="interest-tags">{p.interests.map(interest=><span key={interest}>{interest}</span>)}</div></>:<>
       <p className="detail-lead">{p.contactText}</p>
-      <div className="contact-actions"><a className="button primary" href={androidContact()} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>WhatsApp · 11 2503-3014</a>
+      <div className="contact-actions"><a className="button primary" href={projectContact} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>WhatsApp · 11 2503-3014</a>
         {p.email&&<a className="button secondary" href={"mailto:"+p.email}>Correo</a>}
         {p.linkedin&&<a className="button secondary" href={p.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16}/>LinkedIn</a>}
         {p.github&&<a className="button secondary" href={p.github} target="_blank" rel="noopener noreferrer"><Github size={16}/>GitHub</a>}
@@ -78,7 +80,7 @@ export default function Portfolio({initialData,canEdit}:{initialData:PortfolioDa
       <div className="display-column">
         <section className="hero" id="inicio">
           <div className="hero-copy"><span className="eyebrow hero-role">{p.role}</span><h1>{p.headline} <span>{p.headlineAccent}</span></h1><p>{p.intro}</p>
-            <div className="hero-buttons"><a className="button primary" href="#proyectos">Ver apps</a><a className="button secondary" href={androidContact()} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>Escribime</a></div>
+            <div className="hero-buttons"><a className="button primary" href="#proyectos">Probar mis apps</a><a className="button secondary" href={projectContact} target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/>Hablemos</a></div>
           </div><HeroScene profile={p}/>
         </section>
         <section className="projects-section" id="proyectos" aria-labelledby="apps-title">
@@ -95,10 +97,11 @@ export default function Portfolio({initialData,canEdit}:{initialData:PortfolioDa
         </section>
       </div>
     </div>
-    {data.sections.about&&<section className="overview-grid simple-about" aria-label="Sobre mí"><article className="overview-panel overview-about" id="sobre-mi"><header><h2><UserRound size={23}/>Sobre mí</h2><button className="icon-button" aria-label="Más sobre mí" onClick={()=>openDetail("about")}><ChevronRight size={16}/></button></header><p>{p.bio}</p><p>{p.aboutDetail}</p></article></section>}
+    {data.sections.about&&<section className="overview-grid simple-about" aria-label="Sobre mí"><article className="overview-panel overview-about" id="sobre-mi"><header><h2><UserRound size={23}/>Sobre mí</h2><button className="icon-button" aria-label="Más sobre mí" onClick={()=>openDetail("about")}><ChevronRight size={16}/></button></header><p>{p.bio}</p><p>{p.aboutDetail}</p><a className="button secondary about-contact" href={projectContact} target="_blank" rel="noopener noreferrer">Conversar sobre un proyecto</a></article></section>}
     </main>
     <footer className="site-footer"><span>{p.footer}</span><div><span>© {new Date().getFullYear()} {p.name}</span><button onClick={()=>openDetail("contact")}>Contacto</button>{canEdit?<button onClick={()=>setEditor(true)}>Editar portfolio<Pencil size={12}/></button>:null}</div></footer>
     {detail&&<DetailModal kind={detail} data={data} onClose={()=>setDetail(null)}/>}
     {editor&&<Suspense fallback={<div className="opening-editor" role="status">Abriendo tu editor…</div>}><Editor open={!preview} initialTab="projects" onClose={()=>setEditor(false)} onPreview={draft=>{setDetail(null);setPreview(draft);window.scrollTo({top:0});}} onPublished={next=>setPublished(publicPortfolio(next))}/></Suspense>}
   </div>;
 }
+

@@ -35,3 +35,27 @@
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 @media(min-width:1200px){.app-group .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.project-grid .web-app-card{padding:1.35rem;min-height:0}.web-app-copy h3{font-size:1.55rem}.app-group-heading h3{font-size:1.125rem}.android-contact{flex-wrap:wrap;padding:1.25rem;gap:1rem}.android-contact>div{flex-basis:70%}.android-contact>.button{width:100%;justify-content:center}.simple-about{margin-inline:1rem}}
+
+
+/* Project identities and concise context for the two ministry projects. */
+.web-app-mark .app-icon{display:block;width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:16px;box-shadow:0 4px 18px #00000025}
+.web-app-mark>span{font-size:1rem}
+.web-app-copy .app-origin{border-left:2px solid var(--app-color);padding:.1rem 0 .1rem 1rem;margin:1.2rem 0;color:#b7b4ca;font-size:.9375rem;line-height:1.65}
+.app-origin>strong{display:block;font-size:.875rem;font-weight:600;color:#efedf7;margin-bottom:.3rem}
+.about-contact{margin-top:1.5rem;font-size:1rem;min-height:44px}
+.simple-about .overview-panel p{font-size:1rem;line-height:1.8;max-width:850px}
+.simple-about .overview-panel h2{font-size:1.35rem}
+.portfolio .hero{height:auto;min-height:430px;padding-top:52px;padding-bottom:45px}
+.portfolio .hero-copy{width:62%;max-width:680px}
+.portfolio .hero h1{font-size:clamp(2.8rem,4.5vw,4.5rem);max-width:620px}
+.portfolio .hero-copy>p{font-size:1.0625rem;line-height:1.7;max-width:550px}
+.portfolio .hero-buttons{margin-top:22px}
+.portfolio .hero-scene{right:0;top:24px;width:34%;height:365px}
+.site-nav>a,.site-nav>button,.color-mode-toggle{font-size:.875rem}
+.sidebar-bottom>p{font-size:.875rem}
+.public-loading>p{font-size:1rem}
+[data-color-mode="light"] .web-app-copy .app-origin{color:#51596e}
+[data-color-mode="light"] .app-origin>strong{color:#30394e}
+@media(min-width:701px) and (max-width:1100px){.portfolio .hero-copy{width:64%}.portfolio .hero h1{font-size:3.1rem}.portfolio .hero-scene{width:31%;height:330px;top:45px}}
+@media(max-width:700px){.portfolio .hero{min-height:0;padding:28px 0 0;gap:12px}.portfolio .hero-copy{width:100%}.portfolio .hero h1{font-size:clamp(2.6rem,10vw,3.7rem)}.portfolio .hero-scene{position:relative;inset:auto;width:min(100%,280px);height:255px;margin-bottom:12px}.portfolio .hero-buttons{margin-top:20px}.web-app-mark .app-icon{width:60px;height:60px;flex-basis:60px}.web-app-actions .button{font-size:.9375rem}}
+@media(prefers-reduced-motion:reduce){.project-card,.button{transition:none!important}.project-card:hover,.project-card:focus-within{transform:none}}
